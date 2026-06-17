@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kookielinks — Tumblr vs Clean</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --t: #b98cf5;
+  --t-dark: #7c3aed;
+  --t-bg: #0f0818;
+  --c: #e8ddd0;
+  --c-mid: #9b856e;
+  --c-bg: #f9f6f2;
+  --ink: #0a0a0a;
+  --surface: #111118;
+  --border: #1e1e28;
+  --muted: #4a4a5a;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--t), var(--c-mid));
+  display: inline-block;
+}
+
+.nav-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 40px 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Ambient background */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 25% 40%, rgba(124,58,237,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 75% 60%, rgba(155,133,110,0.08) 0%, transparent 60%);
+  z-index: 0;
+}
+
+/* Thin vertical line divider */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 15%; bottom: 15%;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.brand-pill .pulse {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--t);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(3.2rem, 10vw, 6.5rem);
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 6px;
+}
+
+.hero-title .word-t {
+  color: var(--white);
+  display: block;
+}
+
+.hero-vs {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 10px;
+  color: var(--muted);
+  margin: 14px 0;
+  font-style: normal;
+}
+
+.hero-title .word-c {
+  color: var(--c);
+  display: block;
+  font-style: italic;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+  margin: 28px auto 48px;
+  max-width: 420px;
+}
+
+/* Split teaser cards */
+.teaser-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 auto 48px;
+  max-width: 520px;
+  background: var(--border);
+}
+
+.teaser-t, .teaser-c {
+  padding: 24px 20px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.teaser-t {
+  background: #0f0818;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  color: var(--t);
+  font-size: 0.9rem;
+}
+
+.teaser-c {
+  background: #f9f6f2;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: #4a3f35;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 40px;
+  background: var(--white);
+  color: var(--ink);
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 24px rgba(255,255,255,0.08);
+}
+
+.btn-cta:hover {
+  background: var(--c);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255,255,255,0.12);
+}
+
+.btn-cta .arrow {
+  transition: transform 0.25s;
+}
+
+.btn-cta:hover .arrow { transform: translateX(4px); }
+
+/* ── QUIZ ── */
+#quiz-section {
+  display: none;
+  min-height: 100vh;
+  padding: 100px 40px 80px;
+}
+
+.quiz-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Progress */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.q-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.q-pct {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--t), var(--c-mid));
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  position: absolute;
+  top: 0; left: 0;
+}
+
+.q-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.q-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 48px;
+  letter-spacing: -0.5px;
+}
+
+.options-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.opt {
+  position: relative;
+  padding: 28px 24px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #aaa;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s;
+  overflow: hidden;
+}
+
+.opt-label {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.opt.t-opt .opt-label { color: var(--t); }
+.opt.c-opt .opt-label { color: var(--c-mid); }
+
+.opt.t-opt:hover {
+  border-color: var(--t);
+  background: rgba(124,58,237,0.06);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(124,58,237,0.12);
+}
+
+.opt.c-opt:hover {
+  border-color: var(--c-mid);
+  background: rgba(155,133,110,0.06);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(155,133,110,0.1);
+}
+
+.opt:active { transform: translateY(0); }
+
+/* ── RESULT ── */
+#result-section {
+  display: none;
+  min-height: 100vh;
+  padding: 100px 40px 80px;
+}
+
+.result-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.result-chip {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.result-chip.chip-t { background: rgba(185,140,245,0.12); color: var(--t); border: 1px solid rgba(185,140,245,0.2); }
+.result-chip.chip-c { background: rgba(155,133,110,0.12); color: var(--c-mid); border: 1px solid rgba(155,133,110,0.2); }
+.result-chip.chip-h { background: rgba(255,255,255,0.06); color: #bbb; border: 1px solid rgba(255,255,255,0.1); }
+
+.result-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.result-title.rt { color: var(--t); }
+.result-title.rc { color: var(--c); font-style: italic; }
+.result-title.rh {
+  background: linear-gradient(110deg, var(--t) 0%, var(--c-mid) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 48px;
+  max-width: 480px;
+}
+
+/* Score */
+.score-block {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.score-side {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.score-side.st { color: var(--t); }
+.score-side.sc { color: var(--c-mid); }
+
+.score-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--t), var(--t-dark));
+  border-radius: 2px;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+.score-pts {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: #333;
+}
+
+/* Votes */
+.votes-block {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-bottom: 32px;
+}
+
+.votes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.votes-title-txt {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: #55dd88;
+  text-transform: uppercase;
+}
+
+.live-badge .dot-live {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #55dd88;
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
+.votes-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.vote-stat {
+  padding: 20px;
+  border-radius: 8px;
+  background: #0a0a0f;
+  border: 1px solid var(--border);
+}
+
+.vote-stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.vote-stat-label.vt { color: var(--t); }
+.vote-stat-label.vc { color: var(--c-mid); }
+
+.vote-stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.vote-stat.vt-card .vote-stat-num { color: var(--white); }
+.vote-stat.vc-card .vote-stat-num { color: var(--c); }
+
+.vote-stat-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.global-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+
+.gt-fill {
+  background: var(--t);
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+.gc-fill {
+  background: var(--c-mid);
+  flex: 1;
+}
+
+.global-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: #3a3a4a;
+  color: var(--white);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.footer-copy {
+  font-size: 0.7rem;
+  color: #2a2a3a;
+  font-family: 'Space Mono', monospace;
+}
+
+/* Transition animation */
+.fade-in {
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  nav { padding: 16px 20px; }
+  .hero { padding: 100px 24px 60px; }
+  #quiz-section, #result-section { padding: 90px 24px 60px; }
+  .options-wrap { grid-template-columns: 1fr; }
+  .votes-row { grid-template-columns: 1fr; }
+  .teaser-split { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="dot"></span>
+    kookielinks
+  </div>
+  <span class="nav-tag">quiz · tumblr vs clean</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero-section">
+  <div class="hero-inner fade-in">
+    <div class="brand-pill">
+      <span class="pulse"></span>
+      quiz de personalidade
+    </div>
+
+    <h1 class="hero-title">
+      <span class="word-t">Tumblr</span>
+      <span class="hero-vs">versus</span>
+      <span class="word-c">Clean</span>
+    </h1>
+
+    <p class="hero-sub">Caótico ou minimalista? Intenso ou sereno? Responda 10 perguntas e descubra — com placar ao vivo de todo mundo.</p>
+
+    <div class="teaser-split">
+      <div class="teaser-t">"eu sinto tudo demais e não me arrependo de nada disso."</div>
+      <div class="teaser-c">menos.<br>é<br>mais.</div>
+    </div>
+
+    <button class="btn-cta" onclick="startQuiz()">
+      Começar o quiz
+      <span class="arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <div class="quiz-inner">
+    <div class="quiz-header">
+      <span class="q-num" id="qNum">pergunta 01 / 10</span>
+      <span class="q-pct" id="qPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <p class="q-label">qual é você?</p>
+    <p class="q-text" id="qText"></p>
+    <div class="options-wrap" id="optionsWrap"></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result-section">
+  <div class="result-inner fade-in">
+    <div id="resultChip" class="result-chip"></div>
+    <h2 class="result-title" id="resultTitle"></h2>
+    <p class="result-desc" id="resultDesc"></p>
+
+    <div class="score-block">
+      <div class="score-row">
+        <span class="score-side st">✦ Tumblr</span>
+        <span class="score-side sc">Clean ✦</span>
+      </div>
+      <div class="score-track">
+        <div class="score-fill" id="scoreFill" style="width:50%"></div>
+      </div>
+      <div class="score-pts">
+        <span id="ptsT">—</span>
+        <span id="ptsC">—</span>
+      </div>
+    </div>
+
+    <div class="votes-block">
+      <div class="votes-header">
+        <span class="votes-title-txt">Votos globais</span>
+        <span class="live-badge"><span class="dot-live"></span> ao vivo</span>
+      </div>
+      <div class="votes-row">
+        <div class="vote-stat vt-card">
+          <p class="vote-stat-label vt">✦ Tumblr</p>
+          <p class="vote-stat-num" id="voteT">—</p>
+          <p class="vote-stat-sub">respondentes</p>
+        </div>
+        <div class="vote-stat vc-card">
+          <p class="vote-stat-label vc">✦ Clean</p>
+          <p class="vote-stat-num" id="voteC">—</p>
+          <p class="vote-stat-sub">respondentes</p>
+        </div>
+      </div>
+      <div class="global-track">
+        <div class="gt-fill" id="gtFill" style="width:50%"></div>
+        <div class="gc-fill"></div>
+      </div>
+      <div class="global-labels">
+        <span id="gPctT">—</span>
+        <span id="gPctC">—</span>
+      </div>
+    </div>
+
+    <button class="btn-secondary" onclick="resetQuiz()">↩ &nbsp;Fazer de novo</button>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">🐾 kookielinks</span>
+  <span class="footer-copy">by kookie · vira-lata raça suprema</span>
+</footer>
+
+<script>
+const questions = [
+  {
+    q: "Como é o seu quarto dos sonhos?",
+    t: "Luzes de fada, polaroids na parede, um caos organizado cheio de personalidade.",
+    c: "Branco, madeira clara, tudo no lugar certo. Uma planta. Só uma."
+  },
+  {
+    q: "Você acorda de manhã e...",
+    t: "Fica deitado 40 min existencializando antes de sair da cama.",
+    c: "Levanta, bebe água, abre a janela. Rotina sem drama."
+  },
+  {
+    q: "Sua playlist do dia a dia tem...",
+    t: "Arctic Monkeys, The 1975, músicas que combinam com chuva e melancolia.",
+    c: "Lo-fi, jazz suave, sons da natureza. Foco total."
+  },
+  {
+    q: "Quando algo te machuca você...",
+    t: "Escreve sobre isso às 2 da manhã e posta no stories sem contexto.",
+    c: "Processa em silêncio, conversa com alguém de confiança depois."
+  },
+  {
+    q: "Qual seria seu estilo de foto no Instagram?",
+    t: "Granulada, filtro vintage, fundo bagunçado cheio de história.",
+    c: "Luz natural, fundo neutro, composição limpa e intencional."
+  },
+  {
+    q: "Você prefere passar a tarde...",
+    t: "Relendo mensagens antigas, ouvindo música e sentindo coisas.",
+    c: "Organizando, lendo um livro, preparando um café com calma."
+  },
+  {
+    q: "Sua relação com o passado é...",
+    t: "Intensa. Você guarda tudo e revisita com frequência.",
+    c: "Saudável. Aprendeu, guardou o que importa, seguiu em frente."
+  },
+  {
+    q: "Quando você curte algo, é...",
+    t: "Obsessão total. Você mergulha fundo e não sai mais.",
+    c: "Apreciação equilibrada. Gosta muito, mas não perde a cabeça."
+  },
+  {
+    q: "Como você descreveria seu humor?",
+    t: "Irônico, nonsense, cheio de referências que só você entende.",
+    c: "Leve e inteligente. Não precisa de caos pra ser engraçado."
+  },
+  {
+    q: "No fundo, você acredita que...",
+    t: "Sentir tudo intensamente é o que torna a vida real.",
+    c: "A paz interior é o maior luxo que existe."
+  }
+];
+
+const results = {
+  tumblr: {
+    chip: "resultado · tumblr era",
+    chipCls: "chip-t",
+    title: "Tumblr Era",
+    titleCls: "rt",
+    desc: "Você sente tudo demais e não tem vergonha disso. Sua vida tem textura, camadas, intensidade. Você vive nas entrelinhas, nas músicas que ninguém conhece e nas fotos granuladas das 3 da manhã. Isso não é caos — é poesia."
+  },
+  clean: {
+    chip: "resultado · clean aesthetic",
+    chipCls: "chip-c",
+    title: "Clean Aesthetic",
+    titleCls: "rc",
+    desc: "Você encontrou o maior poder: a clareza. Seu ambiente, seus pensamentos, suas escolhas — tudo tem intenção. Você não é frio, você é preciso. E há uma elegância silenciosa em tudo que você faz."
+  },
+  hybrid: {
+    chip: "resultado · hybrid soul",
+    chipCls: "chip-h",
+    title: "Hybrid Soul",
+    titleCls: "rh",
+    desc: "Você é a pessoa mais interessante da sala porque não se encaixa em nenhuma caixa. Tem a profundidade do Tumblr e a clareza do Clean. Sente tudo intensamente, mas sabe onde guardar cada coisa. Raro."
+  }
+};
+
+let scores = { t: 0, c: 0 };
+let cur = 0;
+let globalVotes = { t: 1284, c: 963 };
+
+function startQuiz() {
+  document.getElementById('hero-section').style.display = 'none';
+  const qs = document.getElementById('quiz-section');
+  qs.style.display = 'block';
+  qs.classList.add('fade-in');
+  renderQ();
+}
+
+function renderQ() {
+  const q = questions[cur];
+  const pct = Math.round((cur / questions.length) * 100);
+  document.getElementById('qNum').textContent = `pergunta ${String(cur+1).padStart(2,'0')} / ${questions.length}`;
+  document.getElementById('qPct').textContent = `${pct}%`;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+  document.getElementById('qText').textContent = q.q;
+
+  const w
